@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>E-Commerce Product Recommendation System</title>
+
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='styles.css', _v=0.2) }}">
+
+
+    <style>
+
+        .product-card {
+
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
+
+        }
+
+
+        .product-image {
+
+            width: 150px;
+            height: 150px;
+
+            object-fit: cover;
+
+            border-radius: 10px;
+
+            border: 1px solid #ccc;
+
+        }
+
+
+        .no-image {
+
+            width: 150px;
+            height: 150px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            background: #f2f2f2;
+
+            border-radius: 10px;
+
+            color: #777;
+
+        }
+
+
+    </style>
+
+
+</head>
+
+
+
+<body>
+
+
+<div class="container">
+
+
+
+    <h1>
+        E-Commerce Product Recommendation System
+    </h1>
+
+
+
+
+
+    <!-- Flash Messages -->
+
+
+    {% with messages = get_flashed_messages() %}
+
+
+        {% if messages %}
+
+
+            <div class="flash-messages">
+
+
+                {% for message in messages %}
+
+
+                    <p>
+                        {{ message }}
+                    </p>
+
+
+                {% endfor %}
+
+
+
+            </div>
+
+
+        {% endif %}
+
+
+
+    {% endwith %}
+
+
+
+
+
+
+
+    <form action="{{ url_for('get_html_recommendations') }}"
+          method="POST">
+
+
+
+        <label>
+
+            User ID
+
+        </label>
+
+
+
+        <input
+            type="text"
+            name="user_id"
+            placeholder="Enter MongoDB User ID"
+            required
+        >
+
+
+
+        <br><br>
+
+
+
+
+
+        <label>
+
+            Recommendation Algorithm
+
+        </label>
+
+
+
+
+        <select name="algorithm">
+
+
+            <option value="collaborative">
+
+                Collaborative Filtering
+
+            </option>
+
+
+
+            <option value="content-based">
+
+                Content Based Filtering
+
+            </option>
+
+
+
+            <option value="hybrid" selected>
+
+                Hybrid Recommendation
+
+            </option>
+
+
+
+            <option value="multi-modal">
+
+                Multi Modal Deep Learning
+
+            </option>
+
+
+
+        </select>
+
+
+
+
+        <br><br>
+
+
+
+
+
+        <button type="submit">
+
+            Get Recommendations
+
+        </button>
+
+
+
+    </form>
+
+
+
+
+
+    <hr>
+
+
+
+
+
+    <h2>
+
+        Available Products
+
+    </h2>
+
+
+
+
+
+
+
+    {% for product in products %}
+
+
+
+    <div class="product-card">
+
+
+
+
+
+        <!-- PRODUCT IMAGE -->
+
+
+        {% if product.image_url %}
+
+
+
+            <img
+
+                src="{{ product.image_url }}"
+
+                alt="{{ product.name }}"
+
+                class="product-image"
+
+            >
+
+
+
+        {% else %}
+
+
+
+            <div class="no-image">
+
+                No Image
+
+            </div>
+
+
+
+        {% endif %}
+
+
+
+
+
+
+
+        <h3>
+
+            {{ product.name }}
+
+        </h3>
+
+
+
+
+
+
+        <p>
+
+            <strong>
+                Product ID:
+            </strong>
+
+            {{ product.product_id }}
+
+        </p>
+
+
+
+
+
+
+        <p>
+
+            <strong>
+                Description:
+            </strong>
+
+            {{ product.description }}
+
+        </p>
+
+
+
+
+
+
+        <p>
+
+            <strong>
+                Category:
+            </strong>
+
+            {{ product.category }}
+
+        </p>
+
+
+
+
+
+
+        <p>
+
+            <strong>
+                Price:
+            </strong>
+
+            ${{ product.price }}
+
+        </p>
+
+
+
+
+
+
+        <p>
+
+            <strong>
+                Rating:
+            </strong>
+
+            {{ product.ratings }}
+
+        </p>
+
+
+
+
+
+
+        <p>
+
+            <strong>
+                Seller:
+            </strong>
+
+            {{ product.seller }}
+
+        </p>
+
+
+
+
+
+
+        <p>
+
+            <strong>
+                Stock:
+            </strong>
+
+            {{ product.stock }}
+
+        </p>
+
+
+
+
+
+
+    </div>
+
+
+
+
+    {% endfor %}
+
+
+
+
+</div>
+
+
+
+</body>
+
+
+
+</html>

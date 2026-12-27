@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recommended Products</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css', _v=0.2) }}">
+
+    <style>
+        .product-image {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+
+        .no-image {
+            color: #777;
+            font-size: 14px;
+        }
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+    <h1>Recommended Products</h1>
+
+
+    {% with messages = get_flashed_messages() %}
+
+        {% if messages %}
+
+            {% for message in messages %}
+
+                <p class="error">{{ message }}</p>
+
+            {% endfor %}
+
+        {% endif %}
+
+    {% endwith %}
+
+
+
+    <!-- =============================== -->
+    <!-- USER INTERACTIONS -->
+    <!-- =============================== -->
+
+
+    {% if interacted_products|length > 0 %}
+
+
+    <h2>Your Previous Purchases / Browsing</h2>
+
+
+    <table class="product-table">
+
+
+        <thead>
+
+            <tr>
+
+                <th>Image</th>
+                <th>Product ID</th>
+                <th>Name</th>
+                <th>Description</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Ratings</th>
+                <th>Source</th>
+
+            </tr>
+
+
+        </thead>
+
+
+
+        <tbody>
+
+
+        {% for product in interacted_products %}
+
+
+        <tr>
+
+
+            <!-- IMAGE -->
+
+            <td>
+
+                {% if product.image_url %}
+
+                    <img 
+                        src="{{ product.image_url }}"
+                        alt="{{ product.name }}"
+                        class="product-image"
+                    >
+
+                {% else %}
+
+                    <span class="no-image">
+                        No Image
+                    </span>
+
+                {% endif %}
+
+
+            </td>
+
+
+
+            <td>
+                {{ product.product_id }}
+            </td>
+
+
+
+            <td>
+                {{ product.name }}
+            </td>
+
+
+
+            <td>
+                {{ product.description }}
+            </td>
+
+
+
+            <td>
+                {{ product.category }}
+            </td>
+
+
+
+            <td>
+
+                {% if product.price %}
+
+                    ${{ "%.2f"|format(product.price|float) }}
+
+                {% else %}
+
+                    N/A
+
+                {% endif %}
+
+
+            </td>
+
+
+
+            <td>
+                {{ product.ratings }}
+            </td>
+
+
+
+            <td>
+                {{ product.source }}
+            </td>
+
+
+
+        </tr>
+
+
+        {% endfor %}
+
+
+        </tbody>
+
+
+    </table>
+
+
+    {% endif %}
+
+
+
+
+
+
+    <!-- =============================== -->
+    <!-- RECOMMENDATIONS -->
+    <!-- =============================== -->
+
+
+    {% if recommended_products|length > 0 %}
+
+
+
+    <h2>Recommended Products</h2>
+
+
+
+    <table class="product-table">
+
+
+
+        <thead>
+
+
+            <tr>
+
+
+                <th>Image</th>
+
+                <th>Product ID</th>
+
+                <th>Name</th>
+
+                <th>Description</th>
+
+                <th>Category</th>
+
+                <th>Price</th>
+
+                <th>Ratings</th>
+
+                <th>Recommendation Score</th>
+
+                <th>Algorithm</th>
+
+
+            </tr>
+
+
+
+        </thead>
+
+
+
+
+        <tbody>
+
+
+
+        {% for product in recommended_products %}
+
+
+
+
+        <tr>
+
+
+
+            <!-- IMAGE -->
+
+            <td>
+
+
+                {% if product.image_url %}
+
+
+                    <img 
+                        src="{{ product.image_url }}"
+                        alt="{{ product.name }}"
+                        class="product-image"
+                    >
+
+
+                {% else %}
+
+
+                    <span class="no-image">
+                        No Image
+                    </span>
+
+
+                {% endif %}
+
+
+
+            </td>
+
+
+
+
+
+            <td>
+                {{ product.product_id }}
+            </td>
+
+
+
+
+            <td>
+                {{ product.name }}
+            </td>
+
+
+
+
+            <td>
+                {{ product.description }}
+            </td>
+
+
+
+
+            <td>
+                {{ product.category }}
+            </td>
+
+
+
+
+            <td>
+
+
+                {% if product.price %}
+
+
+                    ${{ "%.2f"|format(product.price|float) }}
+
+
+                {% else %}
+
+
+                    N/A
+
+
+                {% endif %}
+
+
+
+            </td>
+
+
+
+
+
+            <td>
+                {{ product.ratings }}
+            </td>
+
+
+
+
+
+            <td>
+
+
+
+                {% if product.score is defined and product.score != "" %}
+
+
+                    {{ "%.3f"|format(product.score|float) }}
+
+
+
+                {% else %}
+
+
+
+                    --
+
+
+
+                {% endif %}
+
+
+
+            </td>
+
+
+
+
+
+            <td>
+                {{ product.source }}
+            </td>
+
+
+
+
+
+        </tr>
+
+
+
+        {% endfor %}
+
+
+
+
+
+        </tbody>
+
+
+
+    </table>
+
+
+
+
+    {% else %}
+
+
+
+        <h3>No recommendations found for this user.</h3>
+
+
+
+    {% endif %}
+
+
+
+
+
+
+    <br>
+
+
+
+    <a href="{{ url_for('index') }}" class="button">
+        ← Back to Home
+    </a>
+
+
+
+
+</div>
+
+
+
+</body>
+
+
+</html>
